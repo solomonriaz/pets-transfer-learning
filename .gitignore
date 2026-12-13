@@ -1,0 +1,5 @@
+data/
+model/*.pt
+.venv/
+__pycache__/
+.DS_Store

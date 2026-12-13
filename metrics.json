@@ -1,0 +1,45 @@
+{
+  "setup": {
+    "device": "mps",
+    "train_images": 3680,
+    "test_images": 3669,
+    "classes": 37,
+    "seed": 0
+  },
+  "majority_baseline_top1": 0.0273,
+  "small_cnn_from_scratch": {
+    "top1": 0.5337,
+    "top5": 0.8482,
+    "epochs": 30,
+    "train_minutes": 55.1,
+    "trainable_params": 1183685
+  },
+  "resnet50_linear_probe": {
+    "top1": 0.9071,
+    "top5": 0.9932,
+    "epochs": 8,
+    "train_minutes": 9.2,
+    "trainable_params": 75813
+  },
+  "resnet50_fine_tuned": {
+    "top1": 0.9264,
+    "top5": 0.9913,
+    "epochs": 8,
+    "train_minutes": 26.1,
+    "trainable_params": 23583845
+  },
+  "fine_tuned_worst_breeds": {
+    "American Pit Bull Terrier": 0.56,
+    "Staffordshire Bull Terrier": 0.685,
+    "Ragdoll": 0.76,
+    "British Shorthair": 0.84,
+    "Miniature Pinscher": 0.87
+  },
+  "fine_tuned_top_confusions": {
+    "American Pit Bull Terrier -> Staffordshire Bull Terrier": 23,
+    "Ragdoll -> Birman": 14,
+    "American Pit Bull Terrier -> American Bulldog": 13,
+    "Staffordshire Bull Terrier -> American Pit Bull Terrier": 11,
+    "Staffordshire Bull Terrier -> American Bulldog": 11
+  }
+}
