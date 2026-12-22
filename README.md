@@ -5,6 +5,11 @@ breeds from Oxford-IIIT Pets, with 3,680 training images (about 100 per
 breed). Three models on the official trainval/test split, trained on an
 Apple M4 (MPS).
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/results-dark.svg">
+  <img src="assets/results-light.svg" alt="Pre-training is most of the gain. small CNN from scratch 53.4%; ResNet-50, new last layer 90.7%; ResNet-50, fine-tuned 92.6%">
+</picture>
+
 ## Results
 
 From `metrics.json`, written by `python train.py`. Test set: 3,669
