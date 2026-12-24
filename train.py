@@ -101,8 +101,10 @@ def fit(net, train_loader, test_loader, dev, epochs, lr_head, lr_body=None) -> d
         opt, max_lr=[g["lr"] for g in groups], total_steps=steps, pct_start=0.15)
     loss_fn = nn.CrossEntropyLoss(label_smoothing=0.1)
     start = time.perf_counter()
+    frozen = bool(head) and not body
     for epoch in range(epochs):
-        net.train()
+        # In train mode a frozen ResNet would still update its BatchNorm statistics.
+        net.train(not frozen)
         for x, y in train_loader:
             x, y = x.to(dev), y.to(dev)
             opt.zero_grad(set_to_none=True)

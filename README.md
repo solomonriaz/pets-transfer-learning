@@ -7,7 +7,7 @@ Apple M4 (MPS).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/results-dark.svg">
-  <img src="assets/results-light.svg" alt="Pre-training is most of the gain. small CNN from scratch 53.4%; ResNet-50, new last layer 90.7%; ResNet-50, fine-tuned 92.6%">
+  <img src="assets/results-light.svg" alt="Pre-training is most of the gain. small CNN from scratch 53.4%; ResNet-50, new last layer 92.9%; ResNet-50, fine-tuned 92.6%">
 </picture>
 
 ## Results
@@ -18,16 +18,21 @@ images. Guessing the most common breed gets 2.7%.
 | Model | Trainable parameters | Epochs | Top-1 | Top-5 | Training time |
 |---|---:|---:|---:|---:|---:|
 | Small CNN from scratch | 1.18M | 30 | 53.4% | 84.8% | 55 min |
-| ResNet-50, frozen, new linear head | 76K | 8 | 90.7% | 99.3% | 9 min |
+| **ResNet-50, frozen, new linear head** | 76K | 8 | **92.9%** | 99.6% | 4.5 min |
 | **ResNet-50, fine-tuned end to end** | 23.6M | 8 | **92.6%** | 99.1% | 26 min |
 
 - **Pre-training is most of the gain.** Training only a linear layer
-  (76K parameters) on frozen ImageNet features reaches 90.7%, 37 points
-  above the from-scratch CNN, in a sixth of the time.
-- **Fine-tuning the whole network adds 1.9 points** for about three
-  times the training cost.
+  (76K parameters) on frozen ImageNet features reaches 92.9%, 39 points
+  above the from-scratch CNN, in a fraction of the time.
+- **Fine-tuning the whole network adds nothing here.** The two are 8 of
+  3,669 test images apart, which is less than runs differ by chance.
 
-## Where the best model is wrong
+An earlier version of this page said 90.7% for the frozen network, and
+that fine-tuning adds 1.9 points. That came from a bug: the weights were
+frozen, but the BatchNorm statistics still changed during training. With
+the bug, a rerun gives 91.2%, and without it 92.9%.
+
+## Where the fine-tuned model is wrong
 
 Its worst breeds are close relatives, not random failures:
 
@@ -57,8 +62,8 @@ python train.py    # downloads ~800 MB via torchvision; ~1.5 h on an M4
 
 - **Single run, single seed.** GPU training on MPS is not bit-for-bit
   deterministic, so a rerun can differ by a few tenths of a point.
-- **Both training runs shared the GPU** with another job, so the times
-  are only a rough comparison.
+- **The times are only a rough comparison.** The runs shared the GPU with
+  other jobs, and the frozen network was trained again later.
 - **No hyper-parameter search.** Epochs and learning rates were set once
   and not tuned on the test set (there is no validation split). Better
   schedules would score higher; published ResNet-50 results on Pets are
