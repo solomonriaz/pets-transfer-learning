@@ -15,10 +15,10 @@
     "trainable_params": 1183685
   },
   "resnet50_linear_probe": {
-    "top1": 0.9071,
-    "top5": 0.9932,
+    "top1": 0.9286,
+    "top5": 0.9959,
     "epochs": 8,
-    "train_minutes": 9.2,
+    "train_minutes": 4.5,
     "trainable_params": 75813
   },
   "resnet50_fine_tuned": {
